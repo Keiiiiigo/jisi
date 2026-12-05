@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "集思",
+  "version": "0.1.0",
+  "identifier": "com.jisi.workbench",
+  "build": { "beforeDevCommand": "npm run dev:web", "devUrl": "http://127.0.0.1:1420", "beforeBuildCommand": "npm run build", "frontendDist": "../dist" },
+  "app": {
+    "security": { "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost data:; style-src 'self' 'unsafe-inline'; script-src 'self'" },
+    "windows": [{ "label": "main", "title": "集思", "dragDropEnabled": false, "width": 1280, "height": 820, "minWidth": 780, "minHeight": 600, "center": true }, {"label":"capture","title":"快速记录","url":"index.html?window=capture","width":560,"height":188,"minWidth":480,"minHeight":168,"resizable":false,"visible":false,"alwaysOnTop":true,"center":true}]
+  },
+  "bundle": { "active": true, "targets": ["app"], "icon": ["icons/icon.icns"], "macOS": { "signingIdentity": "-" } }
+}

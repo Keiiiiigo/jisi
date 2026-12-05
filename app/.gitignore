@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.npm-cache/
+.runtime-home/
+.tooling/
+src-tauri/target/
+qa-artifacts/
+/home-high-fidelity-current.png
+/home-high-fidelity-repaired.png
+/knowledge-real-e2e-20260830.jpeg
+*.log

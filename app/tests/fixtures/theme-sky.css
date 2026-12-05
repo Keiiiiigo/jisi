@@ -1,0 +1,384 @@
+/* 配色小样：把 src/styles.css 里所有绿色按同样的深浅换成天蓝（主色 #2a77ad）。
+   由脚本生成，只在 settings-preview.html?theme=sky 里加载，不进正式代码。 */
+.brand-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 11px;
+  color: #fff;
+  background: #2a77ad;
+  font-size: 17px;
+  font-weight: 760;
+}
+.sidebar-toggle:hover {
+  color: #2a77ad;
+  border-color: #b5c2cb;
+}
+.app-navigation button[aria-current="page"] {
+  color: #184767;
+  background: #dde7ee;
+}
+.app-navigation button[aria-current="page"]::before {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: #2a77ad;
+  content: "";
+}
+.new-task-button {
+  height: var(--control-height);
+  min-height: var(--control-height);
+  border-color: #2a77ad;
+  color: #fff;
+  background: #2a77ad;
+  font-size: var(--font-control);
+}
+.new-task-button:hover {
+  background: #1c4d6e;
+}
+/* 上面这条会把「新建知识卡」的背景盖成白色而文字仍是白色，这里恢复主按钮配色。 */
+.knowledge-controls .new-task-button {
+  border-color: #2a77ad;
+  color: #fff;
+  background: #2a77ad;
+}
+.knowledge-controls .new-task-button:hover {
+  background: #1c4d6e;
+}
+.boundary-note {
+  margin: 0;
+  border-left: 3px solid #2a77ad;
+  padding: 10px 12px;
+  color: #656159;
+  background: #eff3f6;
+  line-height: 1.5;
+}
+.completion-action:hover::before,
+.completion-action:focus-visible::before {
+  border-color: #2a77ad;
+  background: #ecf2f6;
+}
+.completion-action:hover span,
+.completion-action:focus-visible span {
+  color: #184767;
+  opacity: 1;
+}
+.completion-action:focus-visible {
+  border-radius: 50%;
+  outline: 2px solid #2a77ad;
+  outline-offset: -7px;
+}
+.status-in-progress,
+.status-in_progress {
+  color: #185985;
+  font-weight: 650;
+}
+.status-in-progress::before,
+.status-in_progress::before {
+  background: #185985;
+}
+.priority-normal {
+  color: #426882;
+}
+.completion-confirm-actions .primary-action {
+  border-color: #2a77ad;
+  color: #fff;
+  background: #2a77ad;
+}
+.completion-toast button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 14px;
+  color: #a2c8e2;
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+.knowledge-editor.image-drop-active {
+  outline: 3px dashed #2a77ad;
+  outline-offset: -8px;
+}
+.panel-actions .primary-action {
+  border-color: #2a77ad;
+  color: #fff;
+  background: #2a77ad;
+}
+.panel-actions .field-save-button[data-save-state="clean"]:disabled {
+  border-color: #bcceda;
+  color: #2a77ad;
+  background: #ecf2f6;
+  cursor: default;
+  opacity: 1;
+}
+.inline-error,
+.save-notice {
+  margin: 17px 30px 0;
+  border-radius: 9px;
+  padding: 11px 13px;
+  color: #325b76;
+  background: #ecf2f6;
+  line-height: 1.45;
+}
+.reference-actions button {
+  border-color: transparent;
+  padding-right: 4px;
+  padding-left: 4px;
+  color: #2a77ad;
+  background: transparent;
+  font-weight: 680;
+}
+.agent-card .primary-action {
+  color: #fff;
+  background: #2a77ad;
+}
+.agent-back {
+  margin-top: 8px;
+  border: 0;
+  padding: 0;
+  color: #2a77ad;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 720;
+}
+.management-toolbar .primary-action {
+  color: #fff;
+  border-color: #2a77ad;
+  background: #2a77ad;
+}
+.classification-tabs button[aria-selected="true"] {
+  color: #fff;
+  border-color: #2a77ad;
+  background: #2a77ad;
+}
+.classification-tabs button:focus-visible {
+  outline: 3px solid #2a77ad;
+  outline-offset: 3px;
+}
+.capture-kind button[aria-pressed="true"] {
+  color: #fff;
+  background: #212f38;
+}
+.quick-capture-image {
+  display: flex;
+  grid-column: 2 / 4;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #c9d4db;
+  border-radius: 9px;
+  padding: 7px;
+  background: #ecf1f5;
+}
+.idea-card[aria-current="true"] {
+  border-color: #324f63;
+  box-shadow: inset 3px 0 #324f63;
+}
+.idea-empty-state button {
+  min-height: 42px;
+  border: 1px solid #b6c5d0;
+  border-radius: 9px;
+  padding: 0 14px;
+  color: #1d4966;
+  background: #ecf1f5;
+  cursor: pointer;
+  font-weight: 700;
+}
+.idea-image-paste-target {
+  display: grid;
+  min-height: 52px;
+  place-items: center;
+  border: 1px dashed #9bb2c1;
+  border-radius: 9px;
+  padding: 10px;
+  color: #2b546f;
+  background: #eff4f7;
+  text-align: center;
+}
+.idea-image-paste-target:focus-visible {
+  outline: 3px solid rgba(42, 119, 173, 0.22);
+  outline-offset: 2px;
+}
+.idea-editor-actions .primary-action {
+  border-color: #2a77ad;
+  color: #fff;
+  background: #2a77ad;
+}
+.settings-row > button {
+  flex: none;
+  min-height: 44px;
+  border: 1px solid #2a77ad;
+  border-radius: 10px;
+  padding: 0 18px;
+  color: #fff;
+  background: #2a77ad;
+  cursor: pointer;
+  font-weight: 650;
+}
+.switch input:checked + span {
+  background: #2a77ad;
+}
+.switch input:focus-visible + span {
+  outline: 2px solid #2a77ad;
+  outline-offset: 2px;
+}
+.settings-row .shortcut-recorder.recording {
+  border-color: #2a77ad;
+  color: #2a77ad;
+  background: #ecf2f6;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.settings-status {
+  min-height: 0;
+  margin: 0 0 12px;
+  color: #325b76;
+  font-size: 13px;
+}
+.quick-capture.compact .quick-capture-image img,
+.quick-capture.compact .quick-capture-image-placeholder {
+  display: grid;
+  width: 48px;
+  height: 36px;
+  flex: 0 0 48px;
+  place-items: center;
+  border-radius: 5px;
+  object-fit: cover;
+  background: #dae4eb;
+}
+.source-trace {
+  border-radius: 8px;
+  padding: 12px;
+  background: #ecf1f4;
+}
+.export-format-card .primary-action {
+  border-color: #2a77ad;
+  color: #fff;
+  background: #2a77ad;
+}
+.export-notice {
+  margin: 0;
+  border-radius: 9px;
+  padding: 11px 13px;
+  color: #214a66;
+  background: #e7eef2;
+}
+.export-result-actions button {
+  min-height: 44px;
+  border: 1px solid #b6c5d0;
+  border-radius: 9px;
+  padding: 0 14px;
+  color: #1d4966;
+  background: #ecf1f5;
+  font-weight: 680;
+}
+.protection-overview .primary-action {
+  min-width: 128px;
+  min-height: 44px;
+  border: 1px solid #2a77ad;
+  border-radius: 9px;
+  color: #fff;
+  background: #2a77ad;
+  font-weight: 700;
+}
+.protection-switch {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  border-radius: 999px;
+  padding: 0 14px;
+  background: #edf1f4;
+  font-weight: 680;
+}
+.protection-row[data-selected="true"] {
+  background: #eff4f7;
+  box-shadow: inset 3px 0 #2a77ad;
+}
+.backup-kind.kind-automatic {
+  color: #214a66;
+  background: #e3ecf2;
+}
+.lifecycle-tabs button[aria-selected="true"] {
+  border-bottom-color: #2a77ad;
+  color: #2d3430;
+}
+.restore-button:hover {
+  border-color: #2a77ad;
+  color: #2a77ad;
+}
+.restore-confirm-actions .primary-action {
+  border-color: #2a77ad;
+  color: #fff;
+  background: #2a77ad;
+}
+.readonly-links a {
+  color: #2a77ad;
+  font-size: var(--font-row-meta);
+}
+.completion-action:disabled::before {
+  border-color: #2a77ad;
+  background: #2a77ad;
+}
+.lifecycle-tabs > .motion-indicator {
+  background: #2a77ad;
+}
+.knowledge-editor.image-drop-active {
+  background-color: #f2f6f9;
+}
+.settings-actions .shortcut-recorder.recording {
+  border-color: #2a77ad;
+  color: #184767;
+  background: #edf2f6;
+}
+.settings-health {
+  color: #2a77ad;
+  font-weight: 650;
+}
+.settings-row .settings-primary,
+.settings-actions .settings-primary {
+  flex: none;
+  min-height: 40px;
+  border: 1px solid #2a77ad;
+  border-radius: 10px;
+  padding: 0 16px;
+  color: #fff;
+  background: #2a77ad;
+  cursor: pointer;
+  font-weight: 650;
+}
+.panel-title-input:focus {
+  border-color: #2a77ad;
+  background: #fff;
+  outline: none;
+}
+.status-switch button[aria-checked="true"] {
+  color: #fff;
+  background: #2a77ad;
+}
+.add-line,
+.detail-panel .panel-section .add-line {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  border-top: 1px solid #ece8e0;
+  border-radius: 0;
+  padding: 12px 0;
+  color: #2a77ad;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+}
+.detail-panel .panel-section .add-line:hover {
+  color: #184767;
+  background: none;
+}

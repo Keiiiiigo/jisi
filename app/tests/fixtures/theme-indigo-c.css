@@ -1,0 +1,100 @@
+/* 配色小样 C′：11-17 靛青版的深靛青侧栏 + 首页靛青横幅，重做在现在的 5 项侧栏上；
+   表格颜色配合 theme-indigo.css 一起换成靛青。只在 settings-preview.html?layout=c 里加载。 */
+.app-sidebar {
+  border-right: 0;
+  color: #c3cbd9;
+  background: #21304c;
+}
+.app-sidebar .sidebar-brand {
+  border-bottom-color: rgb(255 255 255 / 8%);
+}
+.app-sidebar .brand-name {
+  color: #fff;
+}
+.app-sidebar .sidebar-toggle {
+  border-color: rgb(255 255 255 / 14%);
+  color: #c3cbd9;
+  background: transparent;
+}
+.app-sidebar .sidebar-toggle:hover {
+  color: #fff;
+  border-color: rgb(255 255 255 / 30%);
+}
+.app-navigation button {
+  color: #c3cbd9;
+}
+.app-navigation button:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 7%);
+}
+.app-navigation button[aria-current="page"] {
+  color: #fff;
+  background: rgb(255 255 255 / 12%);
+}
+.app-navigation button[aria-current="page"]::before {
+  background: #9db4e0;
+}
+.navigation-icon {
+  color: inherit;
+}
+/* 横幅：日期、标题、数字、新建；快速记录浮在横幅下沿。 */
+.home-hero {
+  align-items: flex-end;
+  padding-top: 22px;
+  padding-bottom: 46px;
+  background: linear-gradient(115deg, #d1dff2 0%, #e3e6ea 55%, #ede7db 100%);
+}
+.home-hero h1 {
+  color: #1e2a40;
+}
+.home-hero .summary,
+.home-hero .summary strong {
+  color: #1e2a40;
+}
+.home-hero .preview-date {
+  color: #66748b !important;
+}
+.home-capture-row {
+  position: relative;
+  z-index: 1;
+  margin-top: -30px;
+}
+.home-capture-row .quick-capture {
+  row-gap: 14px;
+}
+.home-capture-row .quick-capture::before {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  align-self: stretch;
+  margin: -6px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 2px 4px rgb(30 42 64 / 5%),
+    0 10px 26px rgb(30 42 64 / 10%);
+  content: "";
+}
+.home-capture-row .capture-kind {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  border: 0;
+  border-radius: 10px;
+  background: #f1efea;
+}
+.home-capture-row .capture-kind button[aria-pressed="true"] {
+  border-radius: 10px;
+  background: #37548a;
+}
+.home-capture-row .quick-capture input {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2;
+  border-color: transparent;
+  background: transparent;
+}
+.home-capture-row .capture-submit {
+  position: relative;
+  grid-row: 1;
+  grid-column: 3;
+}

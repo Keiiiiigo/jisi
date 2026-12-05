@@ -1,0 +1,61 @@
+[package]
+name = "jisi"
+version = "0.1.0"
+description = "集思"
+authors = ["Keiiiiigo"]
+edition = "2021"
+
+[features]
+default = []
+mcp-test-support = []
+
+[lib]
+name = "jisi_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+base64 = "0.22.1"
+getrandom = "0.3.4"
+libc = "=0.2.189"
+rmcp = { version = "=3.1.4", default-features = false, features = ["macros", "server", "transport-io"] }
+rusqlite = { version = "=0.40.2", default-features = false, features = ["backup", "bundled"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+sha2 = "0.10.9"
+tauri = { version = "2.11.5", features = [] }
+# 已经是 rmcp 的依赖；这里只为 task_local（每次 MCP 调用固定一份身份）。
+tokio = { version = "1.48.0", features = ["rt"] }
+tauri-plugin-dialog = "=2.7.3"
+tauri-plugin-global-shortcut = "2.3.2"
+time = { version = "0.3.47", features = ["formatting", "macros"] }
+unicode-normalization = "0.1.25"
+uuid = { version = "1.21.0", features = ["v4"] }
+zeroize = "1.8.2"
+dirs = "=6.0.0"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "=0.6.4"
+
+[dev-dependencies]
+tauri = { version = "2.11.5", features = ["test"] }
+rmcp = { version = "=3.1.4", default-features = false, features = ["client", "transport-child-process"] }
+tempfile = "3.26.0"
+tokio = { version = "1.48.0", features = ["macros", "process", "rt-multi-thread", "time"] }
+
+[[test]]
+name = "native_menu"
+harness = false
+
+[[test]]
+name = "native_dock_exit"
+harness = false
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

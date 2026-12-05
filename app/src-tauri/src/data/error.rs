@@ -1,0 +1,188 @@
+use std::fmt::{Display, Formatter};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ErrorCode {
+    UnsafeStoreRoot,
+    UnsupportedSqliteRuntime,
+    UnknownStoreFormat,
+    CorruptStore,
+    ForeignApplicationId,
+    IncompatibleSchemaVersion,
+    MigrationChecksumMismatch,
+    MigrationSnapshotRequired,
+    MigrationFailed,
+    ProtocolUpgradeRequired,
+    StorageUnavailable,
+    WorkerUnavailable,
+    ValidationFailed,
+    NotFound,
+    TargetInactive,
+    VersionConflict,
+    CollectionConflict,
+    OperationConflict,
+    CaptureIdentityConflict,
+    IdeaAlreadyConverted,
+    ShortcutRuntimeUnavailable,
+    StoreGenerationMismatch,
+    ExportSnapshotStale,
+    ExportTargetExists,
+    ExportArtifactCorrupt,
+    BackupMissing,
+    ArtifactIdentityConflict,
+    BackupNotVerified,
+    BackupUnavailable,
+    BackupProtected,
+    BackupDeleteBusy,
+    BackupValidationFailed,
+    CandidateStageFailed,
+    RestorePreviewStale,
+    RestoreVersionUnsupported,
+    RestoreBusy,
+    WriteDrainFailed,
+    SafetyBackupRequired,
+    RestoreVerificationFailed,
+    RestoreRollbackFailed,
+    RecoveryRequired,
+    ResultUnknown,
+    AlreadyTrashed,
+    NotTrashed,
+    TaskSetConflict,
+    ProjectTrashRequiresMigration,
+    MigrationRecoveryRequired,
+    ResyncRequired,
+    InvariantViolation,
+}
+
+impl ErrorCode {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::UnsafeStoreRoot => "unsafe_store_root",
+            Self::UnsupportedSqliteRuntime => "unsupported_sqlite_runtime",
+            Self::UnknownStoreFormat => "unknown_store_format",
+            Self::CorruptStore => "corrupt_store",
+            Self::ForeignApplicationId => "foreign_application_id",
+            Self::IncompatibleSchemaVersion => "incompatible_schema_version",
+            Self::MigrationChecksumMismatch => "migration_checksum_mismatch",
+            Self::MigrationSnapshotRequired => "migration_snapshot_required",
+            Self::MigrationFailed => "migration_failed",
+            Self::ProtocolUpgradeRequired => "protocol_upgrade_required",
+            Self::StorageUnavailable => "storage_unavailable",
+            Self::WorkerUnavailable => "worker_unavailable",
+            Self::ValidationFailed => "validation_failed",
+            Self::NotFound => "not_found",
+            Self::TargetInactive => "target_inactive",
+            Self::VersionConflict => "version_conflict",
+            Self::CollectionConflict => "collection_conflict",
+            Self::OperationConflict => "operation_conflict",
+            Self::CaptureIdentityConflict => "capture_identity_conflict",
+            Self::IdeaAlreadyConverted => "idea_already_converted",
+            Self::ShortcutRuntimeUnavailable => "shortcut_runtime_unavailable",
+            Self::StoreGenerationMismatch => "store_generation_mismatch",
+            Self::ExportSnapshotStale => "export_snapshot_stale",
+            Self::ExportTargetExists => "export_target_exists",
+            Self::ExportArtifactCorrupt => "export_artifact_corrupt",
+            Self::BackupMissing => "backup_missing",
+            Self::ArtifactIdentityConflict => "artifact_identity_conflict",
+            Self::BackupNotVerified => "backup_not_verified",
+            Self::BackupUnavailable => "backup_unavailable",
+            Self::BackupProtected => "backup_protected",
+            Self::BackupDeleteBusy => "backup_delete_busy",
+            Self::BackupValidationFailed => "backup_validation_failed",
+            Self::CandidateStageFailed => "candidate_stage_failed",
+            Self::RestorePreviewStale => "restore_preview_stale",
+            Self::RestoreVersionUnsupported => "restore_version_unsupported",
+            Self::RestoreBusy => "restore_busy",
+            Self::WriteDrainFailed => "write_drain_failed",
+            Self::SafetyBackupRequired => "safety_backup_required",
+            Self::RestoreVerificationFailed => "restore_verification_failed",
+            Self::RestoreRollbackFailed => "restore_rollback_failed",
+            Self::RecoveryRequired => "recovery_required",
+            Self::ResultUnknown => "result_unknown",
+            Self::AlreadyTrashed => "already_trashed",
+            Self::NotTrashed => "not_trashed",
+            Self::TaskSetConflict => "task_set_conflict",
+            Self::ProjectTrashRequiresMigration => "project_trash_requires_migration",
+            Self::MigrationRecoveryRequired => "migration_recovery_required",
+            Self::ResyncRequired => "resync_required",
+            Self::InvariantViolation => "invariant_violation",
+        }
+    }
+
+    pub fn from_str(value: &str) -> Option<Self> {
+        Some(match value {
+            "unsafe_store_root" => Self::UnsafeStoreRoot,
+            "unsupported_sqlite_runtime" => Self::UnsupportedSqliteRuntime,
+            "unknown_store_format" => Self::UnknownStoreFormat,
+            "corrupt_store" => Self::CorruptStore,
+            "foreign_application_id" => Self::ForeignApplicationId,
+            "incompatible_schema_version" => Self::IncompatibleSchemaVersion,
+            "migration_checksum_mismatch" => Self::MigrationChecksumMismatch,
+            "migration_snapshot_required" => Self::MigrationSnapshotRequired,
+            "migration_failed" => Self::MigrationFailed,
+            "protocol_upgrade_required" => Self::ProtocolUpgradeRequired,
+            "storage_unavailable" => Self::StorageUnavailable,
+            "worker_unavailable" => Self::WorkerUnavailable,
+            "validation_failed" => Self::ValidationFailed,
+            "not_found" => Self::NotFound,
+            "target_inactive" => Self::TargetInactive,
+            "version_conflict" => Self::VersionConflict,
+            "collection_conflict" => Self::CollectionConflict,
+            "operation_conflict" => Self::OperationConflict,
+            "capture_identity_conflict" => Self::CaptureIdentityConflict,
+            "idea_already_converted" => Self::IdeaAlreadyConverted,
+            "shortcut_runtime_unavailable" => Self::ShortcutRuntimeUnavailable,
+            "store_generation_mismatch" => Self::StoreGenerationMismatch,
+            "export_snapshot_stale" => Self::ExportSnapshotStale,
+            "export_target_exists" => Self::ExportTargetExists,
+            "export_artifact_corrupt" => Self::ExportArtifactCorrupt,
+            "backup_missing" => Self::BackupMissing,
+            "artifact_identity_conflict" => Self::ArtifactIdentityConflict,
+            "backup_not_verified" => Self::BackupNotVerified,
+            "backup_unavailable" => Self::BackupUnavailable,
+            "backup_protected" => Self::BackupProtected,
+            "backup_delete_busy" => Self::BackupDeleteBusy,
+            "backup_validation_failed" => Self::BackupValidationFailed,
+            "candidate_stage_failed" => Self::CandidateStageFailed,
+            "restore_preview_stale" => Self::RestorePreviewStale,
+            "restore_version_unsupported" => Self::RestoreVersionUnsupported,
+            "restore_busy" => Self::RestoreBusy,
+            "write_drain_failed" => Self::WriteDrainFailed,
+            "safety_backup_required" => Self::SafetyBackupRequired,
+            "restore_verification_failed" => Self::RestoreVerificationFailed,
+            "restore_rollback_failed" => Self::RestoreRollbackFailed,
+            "recovery_required" => Self::RecoveryRequired,
+            "result_unknown" => Self::ResultUnknown,
+            "already_trashed" => Self::AlreadyTrashed,
+            "not_trashed" => Self::NotTrashed,
+            "task_set_conflict" => Self::TaskSetConflict,
+            "project_trash_requires_migration" => Self::ProjectTrashRequiresMigration,
+            "migration_recovery_required" => Self::MigrationRecoveryRequired,
+            "resync_required" => Self::ResyncRequired,
+            "invariant_violation" => Self::InvariantViolation,
+            _ => return None,
+        })
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WorkbenchError {
+    pub code: ErrorCode,
+    pub detail: String,
+}
+
+impl WorkbenchError {
+    pub fn new(code: ErrorCode, detail: impl Into<String>) -> Self {
+        Self {
+            code,
+            detail: detail.into(),
+        }
+    }
+}
+
+impl Display for WorkbenchError {
+    fn fmt(&self, formatter: &mut Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "{}: {}", self.code.as_str(), self.detail)
+    }
+}
+
+impl std::error::Error for WorkbenchError {}
